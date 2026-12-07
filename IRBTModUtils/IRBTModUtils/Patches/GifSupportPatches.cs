@@ -24,14 +24,14 @@ namespace IRBTModUtils.Patches
                 try
                 {
                     byte[] numArray = File.ReadAllBytes(assetPath);
-                    Mod.Log.Info?.Write($"DataManager.SpriteLoadRequest.SpriteFromDisk:{__instance.resourceId}:{assetPath} isGIF:{numArray.IsGIF()}");
+                    Mod.Log.Info?.Log($"DataManager.SpriteLoadRequest.SpriteFromDisk:{__instance.resourceId}:{assetPath} isGIF:{numArray.IsGIF()}");
                     Texture2D texture2D = null;
                     if (numArray.IsGIF())
                     {
                         try
                         {
                             UniGif.GifImage gif = UniGif.GetTexturesList(numArray);
-                            Mod.Log.Info?.Write($" frames:{gif.frames.Count} loop:{gif.loopCount} size:{gif.width}x{gif.height}");
+                            Mod.Log.Info?.Log($" frames:{gif.frames.Count} loop:{gif.loopCount} size:{gif.width}x{gif.height}");
                             gif.Register(__instance.resourceId);
                             UniGif.GifSprites gifSprites = new UniGif.GifSprites(gif);
                             gifSprites.Register(__instance.resourceId);
@@ -39,8 +39,7 @@ namespace IRBTModUtils.Patches
                         }
                         catch (Exception e)
                         {
-                            Mod.Log.Error?.Write(assetPath);
-                            Mod.Log.Error?.Write(e.ToString());
+                            Mod.Log.Warning?.Log(assetPath, e);
                             __instance.dataManager.logger.LogException(e);
                             __result = null; __runOriginal = false; return;
                         }
@@ -59,7 +58,7 @@ namespace IRBTModUtils.Patches
                         }
                         else
                         {
-                            Mod.Log.Error?.Write($"Unable to load unknown file type from disk (not DDS, PNG, or JPG) at: {assetPath}");
+                            Mod.Log.Error?.Log($"Unable to load unknown file type from disk (not DDS, PNG, or JPG) at: {assetPath}");
                             __result = null; __runOriginal = false; return;
                         }
                     }
@@ -68,7 +67,7 @@ namespace IRBTModUtils.Patches
                 }
                 catch (Exception ex)
                 {
-                    Mod.Log.Error?.Write($"Unable to load image at: {assetPath}\nExceptionMessage:\n{ex.Message}");
+                    Mod.Log.Error?.Log($"Unable to load image at: {assetPath}\nExceptionMessage:\n{ex.Message}");
                     __instance.dataManager.logger.LogException(ex);
                     __result = null; __runOriginal = false; return;
                 }
@@ -92,12 +91,12 @@ namespace IRBTModUtils.Patches
             try
             {
                 if (__runOriginal == false) { return; }
-                Mod.Log.Info?.Write($"TextureManager.ProcessCompletedRequest:{completed.loadRequest.Id}:{completed.loadRequest.Path}");
+                Mod.Log.Info?.Log($"TextureManager.ProcessCompletedRequest:{completed.loadRequest.Id}:{completed.loadRequest.Path}");
                 string message = "";
                 if (completed.loadRequest.IsError(out message))
                 {
                     string error = string.Format("Failed to load texture {0} with error {1}", (object)completed.loadRequest.Id, (object)message);
-                    Mod.Log.Error?.Write(error);
+                    Mod.Log.Warning?.Log(error);
                     if (completed.error == null) { __runOriginal = false;  return; }
                     completed.error(error);
                 }
@@ -106,27 +105,26 @@ namespace IRBTModUtils.Patches
                     Texture2D texture;
                     if (__instance.loadedTextures.ContainsKey(completed.loadRequest.Id))
                     {
-                        Mod.Log.Info?.Write($" cached");
+                        Mod.Log.Info?.Log($" cached");
                         texture = __instance.loadedTextures[completed.loadRequest.Id];
                     }
                     else
                     {
-                        Mod.Log.Info?.Write($" non cached");
+                        Mod.Log.Info?.Log($" non cached");
                         byte[] data = completed.loadRequest.GetBytes();
-                        Mod.Log.Info?.Write($" is GIF:{data.IsGIF()}");
+                        Mod.Log.Info?.Log($" is GIF:{data.IsGIF()}");
                         if (data.IsGIF())
                         {
                             try
                             {
                                 UniGif.GifImage gif = UniGif.GetTexturesList(data);
-                                Mod.Log.Info?.Write($" frames:{gif.frames.Count} loop:{gif.loopCount} size:{gif.width}x{gif.height}");
+                                Mod.Log.Info?.Log($" frames:{gif.frames.Count} loop:{gif.loopCount} size:{gif.width}x{gif.height}");
                                 gif.Register(completed.loadRequest.Id);
                                 texture = gif.frames.Count > 0 ? gif.frames[0].m_texture2d : new Texture2D(1, 1);
                             }
                             catch (Exception e)
                             {
-                                Mod.Log.Error?.Write($"{completed.loadRequest.Id}:{completed.loadRequest.Path}");
-                                Mod.Log.Error?.Write(e.ToString());
+                                Mod.Log.Warning?.Log($"{completed.loadRequest.Id}:{completed.loadRequest.Path}", e);
                                 texture = TextureManager.TextureFromBytes(data);
                             }
                         }
@@ -137,14 +135,14 @@ namespace IRBTModUtils.Patches
                         __instance.loadedTextures.Add(completed.loadRequest.Id, texture);
                     }
                     if (completed.callback == null) { __runOriginal = false; return; }
-                    Mod.Log.Info?.Write($" completed.callback");
+                    Mod.Log.Info?.Log($" completed.callback");
                     completed.callback(texture);
                 }
                 __runOriginal = false; return;
             }
             catch (Exception e)
             {
-                Mod.Log.Error?.Write(e.ToString());
+                Mod.Log.Error?.Log("Error processing texture manager request!", e);
                 return;
             }
         }

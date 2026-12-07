@@ -28,7 +28,7 @@ namespace us.frostraptor.modUtils.CustomDialog {
         }
 
         public void SetState(DialogState newState) {
-            Mod.Log.Trace?.Write($"CDS::SetState - state changing to: {newState}");
+            Mod.Log.Trace?.Log($"CDS::SetState - state changing to: {newState}");
             if (this.state == newState) {
                 return;
             }
@@ -58,55 +58,55 @@ namespace us.frostraptor.modUtils.CustomDialog {
         }
 
         private void Play() {
-            Mod.Log.Debug?.Write($"CDS::Play - invoked");
+            Mod.Log.Debug?.Log($"CDS::Play - invoked");
            
             this.sideStack.PanelFrame.gameObject.SetActive(true);
             if (this.currentMessage.DialogueSource != null && this.currentMessage.DialogueSource.team.IsLocalPlayer) {
-                Mod.Log.Debug?.Write($"  Displaying pilot portrait");
+                Mod.Log.Debug?.Log($"  Displaying pilot portrait");
                 this.sideStack.ShowPortrait(this.currentMessage.DialogueSource.GetPilot().GetPortraitSpriteThumb());
             } else {
-                Mod.Log.Debug?.Write($"  Displaying castDef portrait");
+                Mod.Log.Debug?.Log($"  Displaying castDef portrait");
                 this.sideStack.ShowPortrait(this.currentMessage.DialogueContent.CastDef.defaultEmotePortrait.LoadPortrait(false));
             }
 
             try {
                 Transform speakerNameFieldT = this.sideStack.gameObject.transform.Find("Representation/dialog-layout/Portrait/speakerNameField");
-                if (speakerNameFieldT == null) { Mod.Log.Warn?.Write("COULD NOT FIND speakerNameFieldT!"); }
+                if (speakerNameFieldT == null) { Mod.Log.Warning?.Log("COULD NOT FIND speakerNameFieldT!"); }
                 speakerNameFieldT.gameObject.SetActive(true);
 
-                Mod.Log.Debug?.Write($" Setting SpeakerName to: '{this.currentMessage.DialogueContent?.SpeakerName}' with callsign: '{this.currentMessage.DialogueContent?.CastDef?.callsign}'");
+                Mod.Log.Debug?.Log($" Setting SpeakerName to: '{this.currentMessage.DialogueContent?.SpeakerName}' with callsign: '{this.currentMessage.DialogueContent?.CastDef?.callsign}'");
                 LocalizableText speakerNameLT = speakerNameFieldT.GetComponentInChildren<LocalizableText>();
                 speakerNameLT.SetText(this.currentMessage.DialogueContent?.SpeakerName);
                 speakerNameLT.gameObject.SetActive(true);
                 speakerNameLT.alignment = TMPro.TextAlignmentOptions.Bottom;
 
             } catch (Exception e) {
-                Mod.Log.Error?.Write(e, "Failed to set display name due to error!");
+                Mod.Log.Error?.Log("Failed to set display name due to error!", e);
             }
 
             this.activeDialog = this.sideStack.GetNextItem();
             this.activeDialog.Init(this.currentMessage.ShowDuration, true, new Action(this.AfterDialogShow), new Action(this.AfterDialogHide));
 
-            Mod.Log.Debug?.Write($"CDS - Showing dialog: words: '{this.currentMessage.DialogueContent.words}' color: '{this.currentMessage.DialogueContent.wordsColor}' speakerName: '{this.currentMessage.DialogueContent.SpeakerName}' timeout: {this.currentMessage.ShowDuration}");
+            Mod.Log.Debug?.Log($"CDS - Showing dialog: words: '{this.currentMessage.DialogueContent.words}' color: '{this.currentMessage.DialogueContent.wordsColor}' speakerName: '{this.currentMessage.DialogueContent.SpeakerName}' timeout: {this.currentMessage.ShowDuration}");
             this.activeDialog.Show(this.currentMessage.DialogueContent.words, this.currentMessage.DialogueContent.wordsColor, this.currentMessage.DialogueContent.SpeakerName);
-            Mod.Log.Trace?.Write("CDS::Play - DONE");
+            Mod.Log.Trace?.Log("CDS::Play - DONE");
         }
 
         public void AfterDialogShow() {
-            Mod.Log.Trace?.Write("CDS:ADS - entered.");
+            Mod.Log.Trace?.Log("CDS:ADS - entered.");
             this.sideStack.AfterDialogShow();
         }
 
         public void AfterDialogHide() {
-            Mod.Log.Trace?.Write("CDS:ADH - entered.");
+            Mod.Log.Trace?.Log("CDS:ADH - entered.");
             this.sideStack.AfterDialogHide();
 
             Transform speakerNameFieldT = this.sideStack.gameObject.transform.Find("Representation/dialog-layout/Portrait/speakerNameField");
-            if (speakerNameFieldT == null) { Mod.Log.Warn?.Write("COULD NOT FIND speakerNameFieldT!"); }
+            if (speakerNameFieldT == null) { Mod.Log.Warning?.Log("COULD NOT FIND speakerNameFieldT!"); }
             speakerNameFieldT.gameObject.SetActive(false);
 
             if (ModState.DialogueQueue.Count > 0) {
-                Mod.Log.Trace?.Write("  DialogQueue has additional messages, reading another instead of exiting.");
+                Mod.Log.Trace?.Log("  DialogQueue has additional messages, reading another instead of exiting.");
                 this.currentMessage = (CustomDialogMessage)ModState.DialogueQueue.Dequeue();
                 this.SetState(DialogState.Talking);
                 return;
@@ -124,13 +124,13 @@ namespace us.frostraptor.modUtils.CustomDialog {
         }
 
         public override void OnComplete() {
-            Mod.Log.Trace?.Write("CDS:OC - entered.");
+            Mod.Log.Trace?.Log("CDS:OC - entered.");
 
             base.OnComplete();
             AudioEventManager.DialogSequencePlaying = false;
             //this.SendCompleteMessage();
             ModState.IsDialogStackActive = false;
-            Mod.Log.Trace?.Write("CDS:OC - Setting IsDialogStackActive = false");
+            Mod.Log.Trace?.Log("CDS:OC - Setting IsDialogStackActive = false");
         }
 
         public void SendCompleteMessage() {

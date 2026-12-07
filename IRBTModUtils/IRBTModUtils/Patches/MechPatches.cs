@@ -62,7 +62,7 @@ namespace IRBTModUtils.Patches
         [HarmonyPostfix]
         public static void Postfix(Mech __instance)
         {
-            Mod.Log.Trace?.Write("M:I entered.");
+            Mod.Log.Trace?.Log("M:I entered.");
 
             var immobileValue = __instance.GetTags().Contains(ModTags.ImmobileUnit);
 

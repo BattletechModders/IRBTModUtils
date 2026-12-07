@@ -19,12 +19,12 @@ namespace IRBTModUtils.Patches
         {
             if (missionObjectiveResult.status == ObjectiveStatus.Ignored)
             {
-                Mod.Log.Info?.Write($"Objective found with status {missionObjectiveResult.status} ({missionObjectiveResult.title})");
+                Mod.Log.Info?.Log($"Objective found with status {missionObjectiveResult.status} ({missionObjectiveResult.title})");
                 LocalizableText resultText = __instance.ResultText;
                 UIColorRefTracker resultTextColor = __instance.ResultTextColor;
                 if (resultTextColor != null)
                 {
-                    Mod.Log.Debug?.Write($"Setting Gold");
+                    Mod.Log.Debug?.Log($"Setting Gold");
                     resultTextColor.SetUIColor(UIColor.Gold);
                 }
                 SVGImage objectiveFrame = __instance.ObjectiveFrame;

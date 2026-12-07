@@ -1,19 +1,30 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-  
+﻿<Project Sdk="Microsoft.NET.Sdk/4.5.3">
+
   <Target Name="ValidateBattleTechGameDir" Condition="'$(BattleTechGameDir)' == '' Or !Exists('$(BattleTechGameDir)')">
     <Error Text="BattleTechGameDir variable not set properly" />
   </Target>
 
-  <PropertyGroup Condition="'$(DeployedModPath)' == '' And Exists('$(BattleTechGameDir)\Mods\Core\CleverGirl')">
+  <PropertyGroup Condition="'$(DeployedModPath)' == '' And Exists('$(BattleTechGameDir)\Mods\Core\IRBTModUtils')">
     <!-- Modpack -->
-    <DeployedModPath>$(BattleTechGameDir)\Mods\Core\CleverGirl</DeployedModPath>
+    <DeployedModPath>$(BattleTechGameDir)\Mods\Core\IRBTModUtils</DeployedModPath>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(DeployedModPath)' == '' And Exists('$(BattleTechGameDir)\Mods\CleverGirl')">
+  <PropertyGroup Condition="'$(DeployedModPath)' == '' And Exists('$(BattleTechGameDir)\Mods\IRBTModUtils')">
     <!-- flat dir -->
-    <DeployedModPath>$(BattleTechGameDir)\Mods\CleverGirl</DeployedModPath>
+    <DeployedModPath>$(BattleTechGameDir)\Mods\IRBTModUtils</DeployedModPath>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(ModTekLibPath)' == ''">
+    <!-- flat dir -->
+    <ModTekLibPath>$(BattleTechGameDir)\\Mods\\ModTek\\lib</ModTekLibPath>
+  </PropertyGroup>
+
+  <Target Name="LogVars" BeforeTargets="Build">
+    <Message Text="PATH:BattleTechGameDir     =&gt; $(BattleTechGameDir)" Importance="high" />
+    <Message Text="PATH:DeployedModPath       =&gt; $(DeployedModPath)" Importance="high" />
+    <Message Text="PATH:ModTekLibPath         =&gt; $(ModTekLibPath)" Importance="high" />
+  </Target>
+  
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <AssemblySearchPaths>
@@ -23,30 +34,32 @@
     </AssemblySearchPaths>
     <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
     <DebugType>none</DebugType>
+    <IsCodedUITest>False</IsCodedUITest>
+    <TestProjectType>UnitTest</TestProjectType>
+    
     <AssemblyTitle>IRBTModUtilsTests</AssemblyTitle>
     <Product>IRBTModUtilsTests</Product>
     <Copyright>Copyright © 2023</Copyright>
-    <LangVersion>11</LangVersion>
+    <LangVersion>12</LangVersion>
 
-    <IsCodedUITest>False</IsCodedUITest>
-    <TestProjectType>UnitTest</TestProjectType>
   </PropertyGroup>
 
-  <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
+  <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" 
+          Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <ItemGroup>
-    <PackageReference Include="MSTest.TestAdapter" Version="2.1.2" />
-    <PackageReference Include="MSTest.TestFramework" Version="2.1.2" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.0.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="HarmonyX" Version="2.10.1">
+    <PackageReference Include="HarmonyX" Version="2.16.1">
       <PrivateAssets>all</PrivateAssets>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
 
     <Reference Include="Assembly-CSharp">
-      <Private>False</Private>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System">
       <Private>False</Private>
@@ -55,10 +68,10 @@
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine">
-      <Private>False</Private>
+      <Private>True</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <Private>False</Private>
+      <Private>True</Private>
     </Reference>
   </ItemGroup>
   

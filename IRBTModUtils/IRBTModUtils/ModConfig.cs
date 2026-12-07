@@ -80,72 +80,72 @@ namespace IRBTModUtils
 
         public void LogConfig()
         {
-            Mod.Log.Info?.Write("=== MOD CONFIG BEGIN ===");
-            Mod.Log.Info?.Write($"  DEBUG: {this.Debug} Trace: {this.Trace}");
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("=== MOD CONFIG BEGIN ===");
+            Mod.Log.Info?.Log($"  DEBUG: {this.Debug} Trace: {this.Trace}");
+            Mod.Log.Info?.Log("");
  
             
-            Mod.Log.Info?.Write("--- LOGGING ---");
-            Mod.Log.Info?.Write($"  Asynchronous Logging: {this.AsyncLogging}");
-            Mod.Log.Info?.Write("");  
+            Mod.Log.Info?.Log("--- LOGGING ---");
+            Mod.Log.Info?.Log($"  Asynchronous Logging: {this.AsyncLogging}");
+            Mod.Log.Info?.Log("");  
 
 
-            Mod.Log.Info?.Write("--- FEATURES ---");
-            Mod.Log.Info?.Write($"  EnableMovementModifiers: {this.Features.EnableMovementModifiers}");
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("--- FEATURES ---");
+            Mod.Log.Info?.Log($"  EnableMovementModifiers: {this.Features.EnableMovementModifiers}");
+            Mod.Log.Info?.Log("");
 
-            Mod.Log.Info?.Write("--- MOVEMENT ---");
-            Mod.Log.Info?.Write($"  MinimumMove: {this.MinimumMove}  MinimumJump: {this.MinimumJump}");
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("--- MOVEMENT ---");
+            Mod.Log.Info?.Log($"  MinimumMove: {this.MinimumMove}  MinimumJump: {this.MinimumJump}");
+            Mod.Log.Info?.Log("");
 
-            Mod.Log.Info?.Write("--- DIALOGUE OPTIONS ---");
-            Mod.Log.Info?.Write($"  CallsignPath: {this.Dialogue.CallsignsPath}");
-            Mod.Log.Info?.Write($"  Portraits: {string.Join(",", this.Dialogue.Portraits)}");
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("--- DIALOGUE OPTIONS ---");
+            Mod.Log.Info?.Log($"  CallsignPath: {this.Dialogue.CallsignsPath}");
+            Mod.Log.Info?.Log($"  Portraits: {string.Join(",", this.Dialogue.Portraits)}");
+            Mod.Log.Info?.Log("");
 
 
-            Mod.Log.Info?.Write("--- SKILL MODIFIERS ---");
+            Mod.Log.Info?.Log("--- SKILL MODIFIERS ---");
             StringBuilder ratToModSB = new StringBuilder();
 
             foreach (KeyValuePair<int, int> kvp in this.SkillsToModifiers.Gunnery.RatingToModifier)
             {
                 ratToModSB.Append($"s{kvp.Key}=>{kvp.Value},");
             }
-            Mod.Log.Info?.Write($"Gunnery => ratings: {ratToModSB}");
-            Mod.Log.Info?.Write($"  bonus abilities => multiplier: {this.SkillsToModifiers.Gunnery.BonusMultiplier}  " +
+            Mod.Log.Info?.Log($"Gunnery => ratings: {ratToModSB}");
+            Mod.Log.Info?.Log($"  bonus abilities => multiplier: {this.SkillsToModifiers.Gunnery.BonusMultiplier}  " +
                 $"abilities: {string.Join(",", this.SkillsToModifiers.Gunnery.ModifierBonusAbilities)}");
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("");
 
             foreach (KeyValuePair<int, int> kvp in this.SkillsToModifiers.Guts.RatingToModifier)
             {
                 ratToModSB.Append($"s{kvp.Key}=>{kvp.Value},");
             }
-            Mod.Log.Info?.Write($"Guts => ratings: {ratToModSB}");
-            Mod.Log.Info?.Write($"  bonus abilities => multiplier: {this.SkillsToModifiers.Guts.BonusMultiplier}  " +
+            Mod.Log.Info?.Log($"Guts => ratings: {ratToModSB}");
+            Mod.Log.Info?.Log($"  bonus abilities => multiplier: {this.SkillsToModifiers.Guts.BonusMultiplier}  " +
                 $"abilities: {string.Join(",", this.SkillsToModifiers.Guts.ModifierBonusAbilities)}");
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("");
 
             foreach (KeyValuePair<int, int> kvp in this.SkillsToModifiers.Piloting.RatingToModifier)
             {
                 ratToModSB.Append($"s{kvp.Key}=>{kvp.Value},");
             }
-            Mod.Log.Info?.Write($"Piloting => ratings: {ratToModSB}");
-            Mod.Log.Info?.Write($"  bonus abilities => multiplier: {this.SkillsToModifiers.Piloting.BonusMultiplier}  " +
+            Mod.Log.Info?.Log($"Piloting => ratings: {ratToModSB}");
+            Mod.Log.Info?.Log($"  bonus abilities => multiplier: {this.SkillsToModifiers.Piloting.BonusMultiplier}  " +
                 $"abilities: {string.Join(",", this.SkillsToModifiers.Piloting.ModifierBonusAbilities)}");
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("");
 
             foreach (KeyValuePair<int, int> kvp in this.SkillsToModifiers.Tactics.RatingToModifier)
             {
                 ratToModSB.Append($"s{kvp.Key}=>{kvp.Value},");
             }
-            Mod.Log.Info?.Write($"Tactics => ratings: {ratToModSB}");
-            Mod.Log.Info?.Write($"  bonus abilities => multiplier: {this.SkillsToModifiers.Tactics.BonusMultiplier}  " +
+            Mod.Log.Info?.Log($"Tactics => ratings: {ratToModSB}");
+            Mod.Log.Info?.Log($"  bonus abilities => multiplier: {this.SkillsToModifiers.Tactics.BonusMultiplier}  " +
                 $"abilities: {string.Join(",", this.SkillsToModifiers.Tactics.ModifierBonusAbilities)}");
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("");
 
-            Mod.Log.Info?.Write("");
+            Mod.Log.Info?.Log("");
 
-            Mod.Log.Info?.Write("=== MOD CONFIG END ===");
+            Mod.Log.Info?.Log("=== MOD CONFIG END ===");
         }
 
         public void Init()

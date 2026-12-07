@@ -6,37 +6,37 @@ namespace IRBTModUtils.CustomInfluenceMap
     {
         public static void Register(string id, List<CustomInfluenceMapAllyFactor> influenceFactors)
         {
-            Mod.Log.Info?.Write($"Registering {influenceFactors.Count} allyFactors from mod: {id}");
+            Mod.Log.Info?.Log($"Registering {influenceFactors.Count} allyFactors from mod: {id}");
             ModState.CustomAllyFactors.AddRange(influenceFactors);
         }
 
         public static void Register(string id, List<CustomInfluenceMapHostileFactor> influenceFactors)
         {
-            Mod.Log.Info?.Write($"Registering {influenceFactors.Count} hostfileFactors from mod: {id}");
+            Mod.Log.Info?.Log($"Registering {influenceFactors.Count} hostfileFactors from mod: {id}");
             ModState.CustomHostileFactors.AddRange(influenceFactors);
         }
 
         public static void Register(string id, List<CustomInfluenceMapPositionFactor> influenceFactors)
         {
-            Mod.Log.Info?.Write($"Registering {influenceFactors.Count} positionFactors from mod: {id}");
+            Mod.Log.Info?.Log($"Registering {influenceFactors.Count} positionFactors from mod: {id}");
             ModState.CustomPositionFactors.AddRange(influenceFactors);
         }
 
         public static void Remove(string id, List<CustomInfluenceMapAllyFactor> influenceFactors)
         {
-            Mod.Log.Info?.Write($"Registering {influenceFactors.Count} removed allyFactors from mod: {id}");
+            Mod.Log.Info?.Log($"Registering {influenceFactors.Count} removed allyFactors from mod: {id}");
             ModState.RemovedAllyFactors.AddRange(influenceFactors);
         }
 
         public static void Remove(string id, List<CustomInfluenceMapHostileFactor> influenceFactors)
         {
-            Mod.Log.Info?.Write($"Registering {influenceFactors.Count} removed hostileFactors from mod: {id}");
+            Mod.Log.Info?.Log($"Registering {influenceFactors.Count} removed hostileFactors from mod: {id}");
             ModState.RemovedHostileFactors.AddRange(influenceFactors);
         }
 
         public static void Remove(string id, List<CustomInfluenceMapPositionFactor> influenceFactors)
         {
-            Mod.Log.Info?.Write($"Registering {influenceFactors.Count} removed positionFactors from mod: {id}");
+            Mod.Log.Info?.Log($"Registering {influenceFactors.Count} removed positionFactors from mod: {id}");
             ModState.RemovedPositionFactors.AddRange(influenceFactors);
         }
 

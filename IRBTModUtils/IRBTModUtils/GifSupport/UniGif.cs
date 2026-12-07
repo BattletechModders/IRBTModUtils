@@ -58,7 +58,7 @@ namespace IRBTModUtils {
       // Set GIF data
       var gifData = new GifData();
       if (SetGifData(bytes, ref gifData, debugLog) == false) {
-        Mod.Log.Error?.Write("GIF file data set error.");
+        Mod.Log.Error?.Log("GIF file data set error.");
         //Log.TWL(0,"GIF file data set error.",true);
         return image;
       }
@@ -68,7 +68,7 @@ namespace IRBTModUtils {
 
       if (gifTexList == null || gifTexList.Count <= 0) {
         //Log.TWL(0, "GIF texture decode error.",true);
-        Mod.Log.Error?.Write("GIF texture decode error.");
+        Mod.Log.Error?.Log("GIF texture decode error.");
         return image;
       }
       image.frames = gifTexList;

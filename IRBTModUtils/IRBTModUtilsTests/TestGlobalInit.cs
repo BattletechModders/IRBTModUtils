@@ -14,10 +14,10 @@ namespace IRBTModUtilsTests
         [AssemblyInitialize]
         public static void TestInitialize(TestContext testContext)
         {
-            IRBTModUtils.Mod.Log = new DeferringLogger(testContext.TestResultsDirectory,
-                "irbtmodutil_tests", "LVT", true, true);
+            //IRBTModUtils.Mod.Log = new DeferringLogger(testContext.TestResultsDirectory,
+            //    "irbtmodutil_tests", "LVT", true, true);
 
-            IRBTModUtils.Mod.Config = new IRBTModUtils.ModConfig();
+            //IRBTModUtils.Mod.Config = new IRBTModUtils.ModConfig();
         }
 
         [AssemblyCleanup]
