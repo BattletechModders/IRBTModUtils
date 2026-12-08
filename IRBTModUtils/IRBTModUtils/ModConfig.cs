@@ -59,31 +59,25 @@ namespace IRBTModUtils
     public class ModConfig
     {
 
-        public bool Debug = true;
-        public bool Trace = false;
-
         public bool AsyncLogging = false;
         public bool SimulateAsyncBISTFail = false;
 
-        public FeatureState Features = new FeatureState();
+        public FeatureState Features = new();
 
         // This is set to 40m, the minimum required to move one 'hex' no matter the penalties
         public float MinimumMove = 40f;
         public float MinimumJump = 0f;
 
-        public DialogueConfig Dialogue = new DialogueConfig();
+        public DialogueConfig Dialogue = new();
 
-        public SkillToModsConfig SkillsToModifiers = new SkillToModsConfig();
-        public List<string> BlockedDlls = new List<string>();
+        public SkillToModsConfig SkillsToModifiers = new();
+        public List<string> BlockedDlls = [];
 
 
 
         public void LogConfig()
         {
             Mod.Log.Info?.Log("=== MOD CONFIG BEGIN ===");
-            Mod.Log.Info?.Log($"  DEBUG: {this.Debug} Trace: {this.Trace}");
-            Mod.Log.Info?.Log("");
- 
             
             Mod.Log.Info?.Log("--- LOGGING ---");
             Mod.Log.Info?.Log($"  Asynchronous Logging: {this.AsyncLogging}");

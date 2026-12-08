@@ -16,9 +16,9 @@ namespace IRBTModUtils
         public const string HarmonyPackage = "us.frostraptor.IRBTModUtils";
         public const string LogName = "irbt_mod_utils";
 
-        internal static NullableLogger Log = NullableLogger.GetLogger("UsedDropshipSalesman", NullableLogger.TraceLogLevel);
+        public static NullableLogger Log = NullableLogger.GetLogger("IRBTModUtils", NullableLogger.TraceLogLevel);
         internal static string ModDir;
-        internal static ModConfig Config;
+        public static ModConfig Config;
         
         public static readonly Random Random = new();
 
