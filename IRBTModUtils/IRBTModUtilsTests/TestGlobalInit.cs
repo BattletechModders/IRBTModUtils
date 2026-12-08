@@ -1,5 +1,4 @@
 ﻿using HBS.Logging;
-using IRBTModUtilsTests.TestShadows;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using ModTek.Public;
