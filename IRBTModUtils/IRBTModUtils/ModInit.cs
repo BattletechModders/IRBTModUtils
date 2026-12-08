@@ -1,4 +1,5 @@
-﻿using IRBTModUtils.Logging;
+﻿using HBS.Logging;
+using ModTek.Public;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -15,68 +16,67 @@ namespace IRBTModUtils
         public const string HarmonyPackage = "us.frostraptor.IRBTModUtils";
         public const string LogName = "irbt_mod_utils";
 
-        public static DeferringLogger Log;
-        public static string ModDir;
+        public static NullableLogger Log = NullableLogger.GetLogger("IRBTModUtils", NullableLogger.TraceLogLevel);
+        internal static string ModDir;
         public static ModConfig Config;
         
-        public static readonly Random Random = new Random();
+        public static readonly Random Random = new();
 
         public static void Init(string modDirectory, string settingsJSON)
         {
             ModDir = modDirectory;
 
-            Exception configE;
             try
             {
-                Mod.Config = JsonConvert.DeserializeObject<ModConfig>(settingsJSON);
+                string settingsFile = Path.Combine(modDirectory, "settings.json");
+                using StreamReader reader = new(settingsFile);
+                string settingsText = reader.ReadToEnd();
+                Mod.Config = JsonConvert.DeserializeObject<ModConfig>(settingsText);
             }
             catch (Exception e)
             {
-                configE = e;
                 Mod.Config = new ModConfig();
-            }
-            finally
-            {
-                Mod.Config.Init();
+                Log.Warning?.Log($"Failed to read settings file!", e);
             }
 
-            Log = new DeferringLogger(modDirectory, LogName, Config.Debug, Config.Trace);
-
-            Log.Debug?.Write($"ModDir is:{modDirectory}");
-            Log.Debug?.Write($"mod.json settings are:({settingsJSON})");
-            
-            Mod.Config.LogConfig();
+            Log.Debug?.Log($"ModDir is:{modDirectory}");
+            Log.Debug?.Log($"mod.json settings are:({settingsJSON})");
 
             Assembly asm = Assembly.GetExecutingAssembly();
             FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(asm.Location);
-            Log.Info?.Write($"Assembly version: {fvi.ProductVersion}");
+            Log.Info?.Log($"AssemblyVersion: {fvi.FileVersion}");
+
+            Mod.Config.LogConfig();
 
             // Try to determine the battletech directory
-            string fileName = Process.GetCurrentProcess().MainModule.FileName;
-            string btDir = Path.GetDirectoryName(fileName);
-            Log.Debug?.Write($"BT File is: {fileName} with btDir: {btDir}");
+            string currentProcessFilename = Process.GetCurrentProcess().MainModule.FileName;
+            string btgGameDir = Path.GetDirectoryName(currentProcessFilename);
+            Log.Debug?.Log($"BT executable is: {currentProcessFilename} with path: {btgGameDir}");
+
+            // Load the callsigns
             if (Coordinator.CallSigns == null)
             {
-                string filePath = Path.Combine(btDir, Mod.Config.Dialogue.CallsignsPath);
-                Mod.Log.Debug?.Write($"Reading files from {filePath}");
+                string filePath = Path.Combine(btgGameDir, Mod.Config.Dialogue.CallsignsPath);
+                Mod.Log.Debug?.Log($"Reading callsigns from '{filePath}'");
                 try
                 {
-                    Coordinator.CallSigns = File.ReadAllLines(filePath).ToList();
+                    Coordinator.CallSigns = [.. File.ReadAllLines(filePath)];
                 }
                 catch (Exception e)
                 {
-                    Mod.Log.Error?.Write(e, "Failed to read callsigns from BT directory!");
-                    Coordinator.CallSigns = new List<string> { "Alpha", "Beta", "Gamma" };
+                    Mod.Log.Error?.Log("Failed to read callsigns from BT directory!", e);
+                    Coordinator.CallSigns = ["Alpha", "Beta", "Gamma"];
                 }
-                Mod.Log.Debug?.Write($"Callsign count is: {Coordinator.CallSigns.Count}");
+                Mod.Log.Debug?.Log($"Callsign count is: {Coordinator.CallSigns.Count}");
             }
 
             Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), HarmonyPackage);
         }
 
         // Invoked when ModTek has loaded all mods
-        public static void FinishedLoading(List<string> loadOrder)
+        public static void FinishedLoading()
         {
+            Mod.Log.Trace?.Log("==== ModInit::FinishedLoading invoked.");
         }
     }
 }

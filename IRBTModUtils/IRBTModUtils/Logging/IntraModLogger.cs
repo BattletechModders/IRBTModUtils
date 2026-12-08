@@ -5,7 +5,7 @@ using System.IO;
 namespace us.frostraptor.modUtils.logging
 {
     // Logs to a static file inside the mod class 
-    [Obsolete("Use DeferringLogger instead", true)]
+    [Obsolete("Use ModTek logging for better performance", true)]
     public class IntraModLogger
     {
         private StreamWriter LogStream;

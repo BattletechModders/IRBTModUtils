@@ -1,2 +1,2 @@
-﻿global using HarmonyLib;
-global using BattleTech;
+﻿global using BattleTech;
+global using HarmonyLib;

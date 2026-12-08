@@ -39,7 +39,7 @@ namespace IRBTModUtils.Feature
             bool isImmobile = mech.StatCollection.GetValue<bool>(ModStats.ImmobileUnit);
             if (isImmobile)
             {
-                Mod.Log.Debug?.Write($"Mech: {mech.DistinctId()} has statistic: '{ModStats.ImmobileUnit}' set to true, returning 0 movement.");
+                Mod.Log.Debug?.Log($"Mech: {mech.DistinctId()} has statistic: '{ModStats.ImmobileUnit}' set to true, returning 0 movement.");
                 return 0;
             }
 
@@ -47,11 +47,11 @@ namespace IRBTModUtils.Feature
             try
             {
                 string typeLabel = isRun ? "ModifiedRunDistance" : "ModifiedWalkDistance";
-                Mod.Log.Debug?.Write($"Calc {typeLabel} for: {mech.DistinctId()} (extModsCount: {ModState.ExtMovementMods.Count})");
+                Mod.Log.Debug?.Log($"Calc {typeLabel} for: {mech.DistinctId()} (extModsCount: {ModState.ExtMovementMods.Count})");
 
                 float baseMoveMulti = mech.MoveMultiplier;
                 modifiedDist *= baseMoveMulti;
-                Mod.Log.Debug?.Write($"  -- stat 'MoveMultiplier' = {baseMoveMulti} => modifiedDist: {modifiedDist}");
+                Mod.Log.Debug?.Log($"  -- stat 'MoveMultiplier' = {baseMoveMulti} => modifiedDist: {modifiedDist}");
 
                 if (!skipExternalAll)
                 {
@@ -69,7 +69,7 @@ namespace IRBTModUtils.Feature
 
                         float previousDist = modifiedDist;
                         modifiedDist = isRun ? extmod.RunMod(mech, modifiedDist) : extmod.WalkMod(mech, modifiedDist);
-                        Mod.Log.Debug?.Write($" -- ext modifier: {extmod.Name} => before: {previousDist} after: {modifiedDist}");
+                        Mod.Log.Debug?.Log($" -- ext modifier: {extmod.Name} => before: {previousDist} after: {modifiedDist}");
                     }
                 }
 
@@ -78,7 +78,7 @@ namespace IRBTModUtils.Feature
 
                 if (modifiedDist < Mod.Config.MinimumMove)
                 {
-                    Mod.Log.Debug?.Write($"  -- calculated move dist: {modifiedDist} < minMove: {Mod.Config.MinimumMove}, returning minMove");
+                    Mod.Log.Debug?.Log($"  -- calculated move dist: {modifiedDist} < minMove: {Mod.Config.MinimumMove}, returning minMove");
                     modifiedDist = Mod.Config.MinimumMove;
                 }
 
@@ -91,18 +91,18 @@ namespace IRBTModUtils.Feature
 
                 if (speedChanged)
                 {
-                    Mod.Log.Info?.Write($"{typeLabel} changed for '{mech.DistinctId()}' to {modifiedDist}m " +
+                    Mod.Log.Info?.Log($"{typeLabel} changed for '{mech.DistinctId()}' to {modifiedDist}m " +
                         $"from: {(isRun ? mech.RunSpeed : mech.WalkSpeed)}m isRun: {isRun}");
                     SharedState.MechSpeedCache[cacheKey] = modifiedDist;
                 }
                 else
                 {
-                    Mod.Log.Trace?.Write($" cached speed value unchanged, skipping.");
+                    Mod.Log.Trace?.Log($" cached speed value unchanged, skipping.");
                 }
             }
             catch (Exception e)
             {
-                Mod.Log.Warn?.Write(e, $"Failed to calculate modified move/run speed!");
+                Mod.Log.Warning?.Log($"Failed to calculate modified move/run speed!", e);
                 modifiedDist = isRun ? mech.RunSpeed : mech.WalkSpeed;
             }
 

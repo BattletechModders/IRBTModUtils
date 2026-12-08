@@ -6,7 +6,6 @@ using us.frostraptor.modUtils.math;
 
 namespace HexUtilsCountingTests {
 
-
     [TestClass]
     public class HexUtilsTexts {
 
@@ -57,44 +56,46 @@ namespace HexUtilsCountingTests {
         [TestMethod]
         public void DivVsIter() {
             List<float> ranges = RangesInMeters();
-            List<int> divHexes = new List<int>();
+            List<int> divHexes = [];
             // Division
-            Stopwatch stopWatch = new Stopwatch();
+            Stopwatch stopWatch = new();
             stopWatch.Start();
-            foreach (float range in ranges) {
+            foreach (float range in ranges)
+            {
                 divHexes.Add(RangeToHexByDiv(range));
             }
 
             stopWatch.Stop();
             long divTime = stopWatch.ElapsedMilliseconds;
-            Console.WriteLine($"Division time was:{divTime}ms");
+            //Console.WriteLine($"Division time was {0} ms", divTime);
+            Console.WriteLine($"Division time was: {divTime}ms");
+            Console.WriteLine(String.Format("Division time was: {0}ms", divTime));
 
             // Iteration
-            List<int> iterHexes = new List<int>();
+            List<int> iterHexes = [];
             stopWatch.Reset();
             stopWatch.Start();
-            foreach (float range in ranges) {
+            foreach (float range in ranges)
+            {
                 iterHexes.Add(HexUtils.CountHexes(range));
             }
 
             stopWatch.Stop();
             long iterTime = stopWatch.ElapsedMilliseconds;
-            Console.WriteLine($"Iteration time was:{iterTime}ms");
+            //Console.WriteLine($"Iteration time was:{iterTime}ms");
 
             float[] rangeArr = ranges.ToArray();
             int[] divArray = divHexes.ToArray();
             int[] iterArray = iterHexes.ToArray();
-            Console.WriteLine($"Testing array lengths");
+            //Console.WriteLine($"Testing array lengths");
             Assert.AreEqual(divArray.Length, iterArray.Length);
 
-            Console.WriteLine($"Testing array values");
-            for (int i = 0; i < divArray.Length; i++) {
-                Console.WriteLine($"range:{rangeArr[i]} div:{divArray[i]} iter:{iterArray[i]}");
+            //Console.WriteLine($"Testing array values");
+            for (int i = 0; i < divArray.Length; i++)
+            {
+                //Console.WriteLine($"range:{rangeArr[i]} div:{divArray[i]} iter:{iterArray[i]}");
                 Assert.AreEqual(divArray[i], iterArray[i]);
             }
-
-            //Console.WriteLine($"Testing execution time");
-            //Assert.AreEqual(divTime, iterTime);
         }
 
         private int RangeToHexByDiv(float range) {

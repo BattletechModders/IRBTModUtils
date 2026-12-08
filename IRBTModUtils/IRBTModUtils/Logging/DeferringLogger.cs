@@ -6,6 +6,7 @@ namespace IRBTModUtils.Logging
     // Basic logger that does not evaluate log messages until the specified level is enabled.
     //  More performant that other loggers due to the short-circuited evaluation, which prevents
     //  string creation (and garbage). 
+    [Obsolete("Use ModTek logging for better performance")]
     public class DeferringLogger
     {
         private readonly string LogFile;
@@ -15,7 +16,6 @@ namespace IRBTModUtils.Logging
 
         public readonly bool IsDebug;
         public readonly bool IsTrace;
-        public readonly bool IsNoOp;
 
         readonly ModLogWriter ModOnlyWriter;
         readonly ModLogWriter CombinedWriter;
@@ -26,50 +26,37 @@ namespace IRBTModUtils.Logging
 
         public DeferringLogger(string modDir, string logFilename = "mod", string logLabel = "mod", bool isDebug = false, bool isTrace = false)
         {
-            IsDebug = isDebug;
-            IsTrace = isTrace;
+            this.IsDebug = isDebug;
+            this.IsTrace = isTrace;
 
-            if (modDir != null && modDir.Length > 0)
+            this.LogLabel = string.IsNullOrEmpty(logLabel) ? "<UNKNOWN>" : "<" + logLabel + ">";
+
+            if (string.IsNullOrEmpty(modDir) || string.IsNullOrEmpty(logFilename))
             {
-                if (LogFile == null)
-                {
-                    LogFile = Path.Combine(modDir, $"{logFilename}.log");
-                }
+                Console.WriteLine("Unable to configure logger for writing, all messages will be dropped.");
+                LogStream = new StreamWriter(System.IO.Stream.Null);
+            }
+            else
+            {
+                LogFile = Path.Combine(modDir, $"{logFilename}.log");
 
                 if (File.Exists(LogFile))
                 {
                     File.Delete(LogFile);
                 }
 
-                LogStream = File.AppendText(LogFile);
-                LogLabel = "<" + logLabel + ">";
-
-                ModOnlyWriter = new ModLogWriter(LogStream, null);
-                CombinedWriter = new ModLogWriter(LogStream, LogLabel);
-
-                IsNoOp = false;
-            }
-            else
-            {
-                Console.WriteLine("Unable to configure logger for writing, all messages will be dropped.");
-                ModOnlyWriter = new ModLogWriter(null, null);
-                CombinedWriter = new ModLogWriter(null, null);
-
-                IsNoOp = true;
+                LogStream = new StreamWriter(LogFile, true, new System.Text.UTF8Encoding(false), 65535);
             }
 
-            LogStream = new StreamWriter(LogFile, true, new System.Text.UTF8Encoding(false), 65535);
-
-            LogLabel = "<" + logLabel + ">";
-
+            ModOnlyWriter = new ModLogWriter(LogStream, null);
+            CombinedWriter = new ModLogWriter(LogStream, LogLabel);
         }
 
         public Nullable<ModLogWriter> Trace
         {
             get 
             {
-                if (IsNoOp) return null;
-                return IsTrace ? (Nullable<ModLogWriter>)ModOnlyWriter : null; 
+                return this.IsTrace ? (Nullable<ModLogWriter>)ModOnlyWriter : null;
             }
             private set { }
         }
@@ -78,8 +65,7 @@ namespace IRBTModUtils.Logging
         {
             get 
             {
-                if (IsNoOp) return null;
-                return IsDebug ? (Nullable<ModLogWriter>)ModOnlyWriter : null; 
+                return this.IsDebug ? (Nullable<ModLogWriter>)ModOnlyWriter : null;
             }
             private set { }
         }
@@ -88,7 +74,7 @@ namespace IRBTModUtils.Logging
         {
             get 
             {
-                return IsNoOp ? null : (Nullable<ModLogWriter>)ModOnlyWriter;
+                return (Nullable<ModLogWriter>)ModOnlyWriter;
             }
             private set { }
         }
@@ -97,12 +83,8 @@ namespace IRBTModUtils.Logging
         {
             get
             {
-                if (IsNoOp) return null;
-                else
-                {
-                    if (CombinedWriter.HBSLogger.IsWarningEnabled) return CombinedWriter;
-                    else return (Nullable<ModLogWriter>)ModOnlyWriter;
-                }
+                if (CombinedWriter.HBSLogger.IsWarningEnabled) return CombinedWriter;
+                else return (Nullable<ModLogWriter>)ModOnlyWriter;
             }
             private set { }
         }
@@ -111,12 +93,8 @@ namespace IRBTModUtils.Logging
         {
             get
             {
-                if (IsNoOp) return null;
-                else
-                {
-                    if (CombinedWriter.HBSLogger.IsWarningEnabled) return CombinedWriter;
-                    else return (Nullable<ModLogWriter>)ModOnlyWriter;
-                }
+                if (CombinedWriter.HBSLogger.IsWarningEnabled) return CombinedWriter;
+                else return (Nullable<ModLogWriter>)ModOnlyWriter;
             }
             private set { }
         }

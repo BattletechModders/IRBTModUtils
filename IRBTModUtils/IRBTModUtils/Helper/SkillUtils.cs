@@ -135,17 +135,17 @@ namespace us.frostraptor.modUtils {
         public static int GetModifier(Pilot pilot, int skillValue, SkillModConfig skillModConfig)
         {
             if (pilot == null) return 0;
-            Mod.Log.Debug?.Write($"Calculating modifier for pilot: {pilot.Name}_{pilot.GUID}");
+            Mod.Log.Debug?.Log($"Calculating modifier for pilot: {pilot.Name}_{pilot.GUID}");
 
             skillModConfig.RatingToModifier.TryGetValue(skillValue, out int modifier);
-            Mod.Log.Debug?.Write($"  modifier: {modifier} from skillValue: {skillValue}");
+            Mod.Log.Debug?.Log($"  modifier: {modifier} from skillValue: {skillValue}");
 
             int abilityMod = 0;
             if (skillModConfig.ModifierBonusAbilities != null && skillModConfig.ModifierBonusAbilities.Count > 0)
             {
                 int matchedAbilities = MatchedAbilities(pilot, skillModConfig.ModifierBonusAbilities);
                 abilityMod = (int)Math.Ceiling(matchedAbilities * skillModConfig.BonusMultiplier);
-                Mod.Log.Debug?.Write($"  matchedAbilityCount: {matchedAbilities} x abilityMulti: {skillModConfig.BonusMultiplier} = {abilityMod}");
+                Mod.Log.Debug?.Log($"  matchedAbilityCount: {matchedAbilities} x abilityMulti: {skillModConfig.BonusMultiplier} = {abilityMod}");
             }
 
             return modifier + abilityMod;
@@ -156,17 +156,17 @@ namespace us.frostraptor.modUtils {
             List<string> abilityDefIds, float abilityMulti = 1f)
         {
             if (pilot == null) return 0;
-            Mod.Log.Debug?.Write($"Calculating modifier for pilot: {pilot.Name}_{pilot.GUID}");
+            Mod.Log.Debug?.Log($"Calculating modifier for pilot: {pilot.Name}_{pilot.GUID}");
 
             modifiersForSkill.TryGetValue(skillValue, out int modifier);
-            Mod.Log.Debug?.Write($"  modifier: {modifier} from skillValue: {skillValue}");
+            Mod.Log.Debug?.Log($"  modifier: {modifier} from skillValue: {skillValue}");
 
             int abilityMod = 0;
             if (abilityDefIds != null && abilityDefIds.Count > 0)
             {
                 int matchedAbilities = MatchedAbilities(pilot, abilityDefIds);
                 abilityMod = (int)Math.Ceiling(matchedAbilities * abilityMulti);
-                Mod.Log.Debug?.Write($"  matchedAbilityCount: {matchedAbilities} x abilityMulti: {abilityMulti} = {abilityMod}");
+                Mod.Log.Debug?.Log($"  matchedAbilityCount: {matchedAbilities} x abilityMulti: {abilityMulti} = {abilityMod}");
             }
 
             return modifier + abilityMod;
