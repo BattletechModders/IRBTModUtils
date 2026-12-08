@@ -1,0 +1,5 @@
+# Contributing
+
+This mod project was originally created by IceRaptor, but has since been subsumed into the BattleTechModders collective. As such it has a shared ownership model with both RogueTech (RT) and BattleTech Advanced Universe (BTAU) have significant stakes in it's future development. Contributions are welcomed in the form of PRs. These will be reviewed before they are incorporated into the mod by one of the BattleTechModder collective admins. Contributions should describe their desired impact and path to resolution in a brief form; verbosity is neither desired nor does it help with approval.
+
+LLM derived code and issues PRs are subject to additional scrutiny. LLM generated code features will be rejected. LLM generated fixes will be rejected, but will be reviewed to determine if the identified issue is a real problem that should be resolved. LLM generated issues will be addressed as time permits. These practices reflect common sentiment across curators from the major consumers of this work (RT, BTAU). Like all standards of practice these may change over time. Contact someone on the RT or BTAU discords if you wish to discuss this policy.
