@@ -22,9 +22,10 @@ namespace IRBTModUtils
         
         public static readonly Random Random = new();
 
-        public static void Init(string modDirectory, string settingsJSON)
+        public static void Init(string modDirectory)
         {
             ModDir = modDirectory;
+            Log.Debug?.Log($"ModDir is:{modDirectory}");
 
             try
             {
@@ -38,9 +39,6 @@ namespace IRBTModUtils
                 Mod.Config = new ModConfig();
                 Log.Warning?.Log($"Failed to read settings file!", e);
             }
-
-            Log.Debug?.Log($"ModDir is:{modDirectory}");
-            Log.Debug?.Log($"mod.json settings are:({settingsJSON})");
 
             Assembly asm = Assembly.GetExecutingAssembly();
             FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(asm.Location);

@@ -1,6 +1,5 @@
 ﻿using HBS.Logging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-
 using ModTek.Public;
 using System;
 using System.Collections.Generic;
